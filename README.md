@@ -61,6 +61,9 @@ This is a demo application for Windows Desktop Applications with basic usage of 
     - [Key Functionality](#key-functionality)
   - [Implementation](#implementation)
   - [Use Cases](#use-cases)
+- [Sensitive Applications](#sensitive-applications)
+  - [Overview](#overview-1)
+  - [How It Works](#how-it-works-1)
 - [Resolve dependencies conflicts if any](#resolve-dependencies-conflicts-if-any-)
 
 ## SDK Features covered in this Demo
@@ -565,6 +568,28 @@ To enable or disable Local LAN Access, set the AllowLocalNetworkTraffic property
 - Access network printers, shared drives, or IoT devices while connected to the VPN.
 - Maintain a secure VPN connection while still using local services.
 - Ideal for remote workers needing access to both VPN-protected resources and local network devices.
+
+---
+
+# Sensitive Applications
+
+## Overview
+The SDK provides a **Sensitive Applications** feature that allows you to define applications that should be automatically closed if the VPN connection drops unexpectedly. This helps prevent sensitive data exposure by ensuring that selected applications cannot continue communicating outside the secure VPN tunnel when connectivity is lost.
+
+```csharp
+public List<SensitiveApplication> SensitiveApplications { get; set; }
+
+AtomManagerInstance.SensitiveApplications = new List<SensitiveApplication>()
+{ 
+    new SensitiveApplication() { CompleteExePath = @"C:\Program Files\Google\Chrome\Application\chrome.exe" }
+};
+```
+
+## How It Works
+- Configure a list of sensitive applications through the `SensitiveApplications` property.
+- The SDK continuously monitors the VPN connection state.
+- If the VPN disconnects unexpectedly, all configured sensitive applications are automatically terminated.
+- Once the VPN connection is restored, applications can be relaunched manually by the user or by the application logic.
 
 ---
 
